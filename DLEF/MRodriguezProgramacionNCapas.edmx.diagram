@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="9f0f76a488a942c8ae1c69ed7f719b21" Name="Diagram1" ZoomLevel="86">
+        <EntityTypeShape EntityType="MRodriguezProgramacionNCapasModel.Rol" Width="1.5" PointX="0.75" PointY="1.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="MRodriguezProgramacionNCapasModel.Usuario" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="MRodriguezProgramacionNCapasModel.FK_IdRol" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="MRodriguezProgramacionNCapasModel.ImagenUsuario" Width="1.5" PointX="5.5" PointY="1.125" />
+        <AssociationConnector Association="MRodriguezProgramacionNCapasModel.FK__ImagenUsu__IdUsu__32E0915F" />
+        <EntityTypeShape EntityType="MRodriguezProgramacionNCapasModel.Colonia" Width="1.5" PointX="8" PointY="5.75" />
+        <EntityTypeShape EntityType="MRodriguezProgramacionNCapasModel.Direccion" Width="1.5" PointX="8.125" PointY="2.5" />
+        <EntityTypeShape EntityType="MRodriguezProgramacionNCapasModel.Estado" Width="1.5" PointX="0.75" PointY="5.75" />
+        <EntityTypeShape EntityType="MRodriguezProgramacionNCapasModel.Municipio" Width="1.5" PointX="3.125" PointY="5.75" />
+        <AssociationConnector Association="MRodriguezProgramacionNCapasModel.FK__Colonia__IdMunic__3C69FB99" />
+        <AssociationConnector Association="MRodriguezProgramacionNCapasModel.FK__Direccion__IdCol__3F466844" />
+        <AssociationConnector Association="MRodriguezProgramacionNCapasModel.FK__Direccion__IdUsu__403A8C7D" />
+        <AssociationConnector Association="MRodriguezProgramacionNCapasModel.FK__Municipio__IdEst__398D8EEE" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

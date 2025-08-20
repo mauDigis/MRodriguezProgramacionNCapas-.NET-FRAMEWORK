@@ -1,0 +1,304 @@
+﻿@model ML.MLUsuario
+
+@{
+    ViewBag.Title = "Form";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid">
+    @using (Html.BeginForm("Form", "Usuario", FormMethod.Post, new { @enctype = "multipart/form-data" }))
+    {
+        <div class="row">
+            <h1 class="text-center mb-4 display-5">FORMULARIO USUARIOS</h1>
+            <div class="col-md-6 text-center">
+                <div class="card shadow p-4 mb-5">
+                    <h3 class="card-title">Información Usuario</h3>
+                    <div class="row">
+                        @Html.LabelFor(model => model.IdUsuario, new { @class = "d-none", @id = "lblIdUsuario" })
+                        @Html.TextBoxFor(model => model.IdUsuario, new { @class = "form-control d-none", @id = "txtIdUsuario" })
+
+                        @Html.LabelFor(model => model.UserName, new { @class = "form-label  fw-bold", @id = "lblUserName" })
+                        @Html.TextBoxFor(model => model.UserName, new { @class = "form-control ", @id = "txtUserName" })
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.Email, new { @class = "form-label  fw-bold", @id = "lblEmail" })
+                            @Html.TextBoxFor(model => model.Email, new { @class = "form-control", type = "email", @id = "txtEmail" })
+                        </div>
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.Passwrd, new { @class = "form-label  fw-bold", @id = "lblPasswrd" })
+                            @Html.TextBoxFor(model => model.Passwrd, new { @class = "form-control", type = "password", @id = "txtPasswrd" })
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-4">
+                            @Html.LabelFor(model => model.Nombre, new { @class = "form-label  fw-bold", @id = "lblNombre" })
+                            @Html.TextBoxFor(model => model.Nombre, new { @class = "form-control", @id = "txtNombre" })
+                        </div>
+                        <div class="col-md-4">
+                            @Html.LabelFor(model => model.ApellidoPaterno, new { @class = "form-label  fw-bold", @id = "lblApellidoPaterno" })
+                            @Html.TextBoxFor(model => model.ApellidoPaterno, new { @class = "form-control", @id = "txtApellidoPaterno" })
+                        </div>
+                        <div class="col-md-4">
+                            @Html.LabelFor(model => model.ApellidoMaterno, new { @class = "form-label  fw-bold", @id = "lblApellidoMaterno" })
+                            @Html.TextBoxFor(model => model.ApellidoMaterno, new { @class = "form-control", @id = "txtApellidoMaterno" })
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.FechaNacimiento, new { @class = "form-label  fw-bold", @id = "lblFechaNacimiento" })
+                            @Html.TextBoxFor(model => model.FechaNacimiento, new { @class = "form-control", type = "date", @id = "txtFechaNacimiento", max = DateTime.Now.ToString("yyyy-MM-dd") })
+
+                        </div>
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.Sexo, new { @class = "form-check-label fw-bold" })
+                            @foreach (var sexo in Model.Sexos)
+                            {
+                                <div class="form-check form-check-inline mt-5">
+                                    @Html.RadioButtonFor(model => model.Sexo, sexo, new { @class = "form-check-input ", @id = sexo })
+                                    <label class="form-check-label" for="@sexo">
+                                        @(sexo == "M" ? "Masculino" : "Femenino")
+                                    </label>
+                                </div>
+                            }@*Foreach de mi modelo Sexo*@
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.Telefono, new { @class = "form-label  fw-bold", @id = "lblTelefono" })
+                            @Html.TextBoxFor(model => model.Telefono, new { @class = "form-control", @id = "txtTelefono" })
+                        </div>
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.Celular, new { @class = "form-label  fw-bold", @id = "lblCelular" })
+                            @Html.TextBoxFor(model => model.Celular, new { @class = "form-control", @id = "txtCelular" })
+                        </div>
+                    </div>
+                    <div class="row mt-2">
+                        <div class="col-md-6">
+                            @Html.LabelFor(model => model.CURP, new { @class = "form-label  fw-bold", @id = "lblCURP" })
+                            @Html.TextBoxFor(model => model.CURP, new { @class = "form-control", @id = "txtCURP" })
+
+                        </div>
+                        <div class="col-md-6">
+                            @*DropDownList Roles*@
+                            @Html.LabelFor(model => model.Rol.IdRol, new { @class = "form-label  fw-bold" })
+                            <br />
+                            @Html.DropDownListFor(model => model.Rol.IdRol, new SelectList(Model.Rol.Roles, "IdRol", "Nombre"), "Seleciona un rol",
+                             new { @class = "form-select btn btn-secondary dropdown-toggle", @id = "ddlRol" })
+                        </div>
+                    </div>
+
+                </div><!--Card Info Usuario-->
+            </div><!--Columna 1 Info-->
+            <div class="col-md-6 col-12">
+                <div class="card shadow p-4 mb-5 text-center">
+                    <h3 class="card-title">Datos de Dirección</h3>
+                    <div class="row">
+                        @*Agrego el IdDireccion para saber que Direccion tiene el usuario*@
+                        @Html.HiddenFor(model => model.Direccion.IdDireccion)
+
+                        @Html.LabelFor(model => model.Direccion.Calle, new { @class = "form-label  fw-bold", @id = "lblCalle" })
+                        @Html.TextBoxFor(model => model.Direccion.Calle, new { @class = "form-control", @id = "txtCalle" })
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mt-2">
+                            @Html.LabelFor(model => model.Direccion.NumeroInterior, new { @class = "form-label  fw-bold", @id = "lblNumeroInterior" })
+                            @Html.TextBoxFor(model => model.Direccion.NumeroInterior, new { @class = "form-control", @id = "txtNumeroInterior" })
+                        </div>
+                        <div class="col-md-6 mt-2">
+                            @Html.LabelFor(model => model.Direccion.NumeroExterior, new { @class = "form-label  fw-bold", @id = "lblNumeroExterior" })
+                            @Html.TextBoxFor(model => model.Direccion.NumeroExterior, new { @class = "form-control", @id = "txtNumeroExterior" })
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mt-2">
+                            @*DropDownList Estados*@
+
+                            @if (Model.Direccion.Colonia.Municipio.Estado.Estados == null)
+                            {
+                                @Html.LabelFor(model => model.Direccion.Colonia.Municipio.Estado, new { @class = "form-label  fw-bold" })
+                                <br />
+                                @Html.DropDownListFor(model => model.Direccion.Colonia.Municipio.Estado.IdEstado, new SelectList(string.Empty, "IdEstado", "Nombre"), "Seleciona un estado",
+                                new { @class = "form-select btn btn-secondary dropdown-toggle", @id = "ddlEstado" })
+                                @Html.ValidationMessageFor(model => model.Direccion.Colonia.Municipio.Estado.IdEstado, null, new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @Html.LabelFor(model => model.Direccion.Colonia.Municipio.Estado, new { @class = "form-label  fw-bold" })
+                                <br />
+                                @Html.DropDownListFor(model => model.Direccion.Colonia.Municipio.Estado.IdEstado, new SelectList(Model.Direccion.Colonia.Municipio.Estado.Estados, "IdEstado", "Nombre"), "Seleciona un estado",
+                                new { @class = "form-select btn btn-secondary dropdown-toggle", @id = "ddlEstado" })
+                                @Html.ValidationMessageFor(model => model.Direccion.Colonia.Municipio.Estado.IdEstado, null, new { @class = "text-danger" })
+                            }
+                        </div>
+                        <div class="col-md-6 mt-2">
+                            @if (Model.Direccion.Colonia.Municipio.Municipios == null)
+                            {
+                                @*DropDownList Municipios*@
+                                @Html.LabelFor(model => model.Direccion.Colonia.Municipio.IdMunicipio, new { @class = "form-label  fw-bold" })
+                                <br />
+                                @Html.DropDownListFor(model => model.Direccion.Colonia.Municipio.IdMunicipio, new SelectList(string.Empty,
+                                 "IdEstado", "Nombre"), "Seleciona un municipio",
+                                 new { @class = "form-select btn btn-secondary dropdown-toggle", @id = "ddlMunicipio" })
+                                @Html.ValidationMessageFor(model => model.Direccion.Colonia.Municipio.IdMunicipio, null, new { @class = "text-danger" })
+                            }
+                            else
+                            {
+                                @*DropDownList Municipios*@
+                                @Html.LabelFor(model => model.Direccion.Colonia.Municipio.IdMunicipio, new { @class = "form-label  fw-bold" })
+                                <br />
+                                @Html.DropDownListFor(model => model.Direccion.Colonia.Municipio.IdMunicipio, new SelectList(Model.Direccion.Colonia.Municipio.Municipios,
+                                 "IdMunicipio", "Nombre"), "Seleciona un municipio",
+                                 new { @class = "form-select btn btn-secondary dropdown-toggle", @id = "ddlMunicipio" })
+                                @Html.ValidationMessageFor(model => model.Direccion.Colonia.Municipio.IdMunicipio, null, new { @class = "text-danger" })
+                            }
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mt-2">
+                            @if (Model.Direccion.Colonia.Colonias == null)
+                            {
+                                @*DropDownList Colonia*@
+                                @Html.LabelFor(model => model.Direccion.Colonia.IdColonia, new { @class = "form-label  fw-bold" })
+                                <br />
+                                @Html.DropDownListFor(model => model.Direccion.Colonia.IdColonia, new SelectList(string.Empty, "IdMunicipio", "Nombre"), "Seleciona una colonia",
+                                new { @class = "form-select btn btn-secondary dropdown-toggle", @id = "ddlColonia" })
+                                @Html.ValidationMessageFor(model => model.Direccion.Colonia.IdColonia, null, new { @class = "text-danger" })
+
+                            }
+                            else
+                            {
+                                @*DropDownList Colonia*@
+                                @Html.LabelFor(model => model.Direccion.Colonia.IdColonia, new { @class = "form-label  fw-bold" })
+                                <br />
+                                @Html.DropDownListFor(model => model.Direccion.Colonia.IdColonia, new SelectList(Model.Direccion.Colonia.Colonias, "IdColonia", "Nombre"), "Seleciona una colonia",
+                                new { @class = "form-select btn btn-secondary dropdown-toggle", @id = "ddlColonia" })
+                                @Html.ValidationMessageFor(model => model.Direccion.Colonia.IdColonia, null, new { @class = "text-danger" })
+                            }
+                        </div>
+                        <div class="col-md-6 mt-2">
+
+                            @if (Model.Direccion.IdDireccion > 0)
+                            {
+                                <button type="button" class="btn btn-danger mt-4 p-2 offset-1"
+                                        data-bs-toggle="modal" data-bs-target="#exampleModal"
+                                        onclick="DireccionDelete(@Model.IdUsuario,'@Model.Direccion.Calle')">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash me-2" viewBox="0 0 16 16">
+                                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" />
+                                        <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z" />
+                                    </svg>
+                                    Eliminar Dirección
+                                </button>
+                            }
+                            else
+                            {
+                                <div class="alert alert-warning mt-3">
+                                    El usuario no tiene una dirección registrada.
+                                </div>
+                            }
+                        </div>
+                    </div>
+
+                </div><!--Carta Direccion-->
+            </div><!--Columna 2 Direccion-->
+            <div class="row">
+                <div class="col-md-12 mt-2 text-center">
+                    <div class="card shadow p-4 mb-5">
+                        <h3 class="card-title">Imagenes del Usuario</h3>
+                        <div class="row">
+                            <div class="col-md-12  mt-2 text-center">
+                                @Html.HiddenFor(model => model.IdUsuario)
+
+                                <img class="mt-4 rounded d-block mx-auto" src="~/Img/profileUser.jpg" id="imgUsuario" width="150px" height="150px" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mt-2 text-center">
+                                <div class="input-group mx-auto" style="width: fit-content;">
+                                    <input type="file" class="form-control mt-4" name="ImageFile" onchange="PrevisualizarImagen(event)">
+                                    <button class="btn btn-outline-secondary mt-4 align-items-center" type="submit" value="GuardarImagen" name="Action">Subir</button>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mt-4 text-center">
+                                @Html.LabelFor(model => model.ImagenUsuario.Descripcion, new { @class = "form-label  fw-bold" })
+                                @Html.TextBoxFor(model => model.ImagenUsuario.Descripcion, new { @class = "form-control form-check-inline" })
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mt-5">
+                                @if (Model.ImagenUsuario.ImagenesUsuarios != null)
+                                {
+                                    <table class="table table-hover mx-auto" style="width: fit-content;">
+                                        <thead>
+                                            <tr>
+                                                <th>IdImagenUsuario</th>
+                                                <th>Nombre</th>
+                                                <th>Descripcion</th>
+                                                <th>Imagen</th>
+                                                <th>Eliminar</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (ML.ImagenUsuario imagenUsuario in Model.ImagenUsuario.ImagenesUsuarios)
+                                            {
+                                                <tr>
+                                                    <td>@imagenUsuario.IdImagenUsuario</td>
+                                                    <td>@imagenUsuario.Nombre</td>
+                                                    <td>@imagenUsuario.Descripcion</td>
+                                                    <td>
+                                                        <img src="data:image/*;base64,@Convert.ToBase64String(imagenUsuario.Imagen)" width="150px" height="150px" />
+                                                    </td>
+                                                    <td>
+                                                        <a href="@Url.Action("DeleteImagen", "Usuario", new { IdImagenUsuario = imagenUsuario.IdImagenUsuario, IdUsuario = Model.IdUsuario })" class="btn btn-danger" onclick="return confirm('¿Estás seguro de eliminar la imagen?' + @imagenUsuario.Nombre)">
+
+                                                            Eliminar
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                            }@*Foreach de ImagenesUsuario*@
+                                        </tbody>
+                                    </table>
+                                }@*If de mi lista de ImagenesUsuario*@
+                            </div>
+                        </div>
+                    </div>
+                </div><!--Columna Imagenes-->
+                <div class="row">
+                    <div class="col-12 text-center mt-4">
+                        <button type="submit" class="btn btn-success m-2 px-4 py-2" value="GuardarUsuario" name="Action">Guardar</button>
+
+                        @Html.ActionLink("Regresar", "GetAll", "Usuario", new { @class = "btn btn-danger m-2 px-4 py-2" })
+                    </div>
+                </div><!--Botones Guaradar | Regresar-->
+            </div><!--Row Imagenes-->
+        </div><!--Row Principal-->
+    }
+
+</div><!--Container-->
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Eliminar Dirección</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                ¿Estas seguro que deseas eliminar la direccion: <span id="Calle"></span>?
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+                <a id="btnEliminarDireccionUsuario" href="" class="btn btn-danger">Eliminar</a> <!--Con mi id, referencio mi boton-->
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="~/Scripts/jquery-3.7.0.js"></script>
+<script src="~/Scripts/Usuario/Imagen.js" type="text/javascript"></script>@*Buena practica especificar el tipo de script.*@
+<script src="~/Scripts/Usuario/DropDownListEstadoMunicipiojs.js" type="text/javascript"></script>@*Buena practica especificar el tipo de script.*@
+<script src="~/Scripts/Usuario/Usuario.js" type="text/javascript"></script>@*Buena practica especificar el tipo de script.*@
+
+<script type="text/javascript">
+var usuarioDeleteDireccion = '@Url.Action("DeleteDireccion", "Usuario")' //Helper de razor
+</script>
