@@ -6,6 +6,9 @@ MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ML", "ML\ML.csproj", "{DCCAD59F-90FB-4C43-B4D5-FDA472DCA0DB}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PL", "PL\PL.csproj", "{819D57E5-73E8-453D-950E-E44B04865216}"
+	ProjectSection(ProjectDependencies) = postProject
+		{DE40A229-5B52-42A0-BBFE-0464641C0280} = {DE40A229-5B52-42A0-BBFE-0464641C0280}
+	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DL", "DL\DL.csproj", "{F8239832-B537-492E-92F4-E7E1BF1E6485}"
 EndProject
@@ -14,6 +17,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "DLEF", "DLEF\DLEF.csproj", "{39CEDF18-23B3-4A06-850A-5A5555F38E51}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PLMVC", "PLMVC\PLMVC.csproj", "{015DD3F8-3126-4363-B784-7F120D4314B7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SL", "SL\SL.csproj", "{DE40A229-5B52-42A0-BBFE-0464641C0280}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -45,6 +50,10 @@ Global
 		{015DD3F8-3126-4363-B784-7F120D4314B7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{015DD3F8-3126-4363-B784-7F120D4314B7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{015DD3F8-3126-4363-B784-7F120D4314B7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DE40A229-5B52-42A0-BBFE-0464641C0280}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DE40A229-5B52-42A0-BBFE-0464641C0280}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE40A229-5B52-42A0-BBFE-0464641C0280}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DE40A229-5B52-42A0-BBFE-0464641C0280}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

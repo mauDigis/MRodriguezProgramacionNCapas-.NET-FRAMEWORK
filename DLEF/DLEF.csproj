@@ -97,6 +97,9 @@
     <Compile Include="Usuario.cs">
       <DependentUpon>MRodriguezProgramacionNCapas.tt</DependentUpon>
     </Compile>
+    <Compile Include="UsuarioGetAll2_Result.cs">
+      <DependentUpon>MRodriguezProgramacionNCapas.tt</DependentUpon>
+    </Compile>
     <Compile Include="UsuarioGetAll_Result.cs">
       <DependentUpon>MRodriguezProgramacionNCapas.tt</DependentUpon>
     </Compile>

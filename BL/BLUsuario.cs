@@ -225,7 +225,7 @@ namespace BL
         #region MÉTODOS DE STORED PROCEDURES
 
         /************************ MÉTODOS DE STORED PROCEDURES ************************/
-
+        /*
         public static ML.Resultado GetAllSP()
         {
             ML.Resultado result = new ML.Resultado();
@@ -292,6 +292,7 @@ namespace BL
 
             return result;
         }//metodo
+
         public static ML.Resultado GetUserByIdSP(int IdUsuario)
         {
             ML.Resultado result = new ML.Resultado();
@@ -311,7 +312,7 @@ namespace BL
                     /*** Agregamos el parámetro al comando ***
                     SqlParameter parameter = new SqlParameter("@IdUsuario", SqlDbType.Int);
                     parameter.Value = IdUsuario;
-                    cmd.Parameters.Add(parameter); */
+                    cmd.Parameters.Add(parameter);
 
                     cmd.Parameters.AddWithValue("@IdUsuario", IdUsuario);
 
@@ -366,6 +367,7 @@ namespace BL
             return result;
         }//metodo
 
+        */
         public static ML.Resultado AddUserSP(ML.MLUsuario usuario)
         {
             ML.Resultado result = new ML.Resultado();
@@ -529,7 +531,7 @@ namespace BL
             {
                 using (DLEF.MRodriguezProgramacionNCapasEntities context = new DLEF.MRodriguezProgramacionNCapasEntities())
                 {
-                    var listaUsuarios = context.UsuarioGetAll().ToList(); //Invoco UsuarioGetAll que es mi SP de mi modeloBD. 
+                    var listaUsuarios = context.UsuarioGetAll2().ToList(); //Invoco UsuarioGetAll que es mi SP de mi modeloBD. 
 
                     if (listaUsuarios.Count > 0)
                     {
@@ -549,7 +551,7 @@ namespace BL
                             usuario.Sexo = usuarioBD.Sexo;
                             usuario.Telefono = usuarioBD.Telefono;
                             usuario.Celular = usuarioBD.Celular;
-                            usuario.FechaNacimiento = (DateTime)usuarioBD.FechaNacimiento;
+                            usuario.FechaNacimiento = usuarioBD.FechaNacimiento.ToString();
                             usuario.CURP = usuarioBD.CURP;
 
                             usuario.Rol = new MLRol();
@@ -585,7 +587,7 @@ namespace BL
             {
                 using (DLEF.MRodriguezProgramacionNCapasEntities context = new DLEF.MRodriguezProgramacionNCapasEntities())
                 {
-                    var resultQuery = context.UsuarioGetById(IdUsuario).FirstOrDefault(); //FirstOrDefault Es para un solo registro.
+                    var resultQuery = context.UsuarioGetById(IdUsuario).SingleOrDefault(); //FirstOrDefault Es para un solo registro.
 
                     if (resultQuery != null)
                     {
@@ -593,7 +595,7 @@ namespace BL
 
                         usuario.IdUsuario = resultQuery.IdUsuario;
                         usuario.UserName = resultQuery.UserName;
-                        usuario.Nombre = resultQuery.Nombre;
+                        usuario.Nombre = resultQuery.UsuarioNombre;
                         usuario.ApellidoPaterno = resultQuery.ApellidoPaterno;
                         usuario.ApellidoMaterno = resultQuery.ApellidoMaterno;
                         usuario.Email = resultQuery.Email;
@@ -601,12 +603,12 @@ namespace BL
                         usuario.Sexo = resultQuery.Sexo;
                         usuario.Telefono = resultQuery.Telefono;
                         usuario.Celular = resultQuery.Celular;
-                        usuario.FechaNacimiento = (DateTime)resultQuery.FechaNacimiento;
+                        usuario.FechaNacimiento = resultQuery.FechaNacimiento.ToString();
                         usuario.CURP = resultQuery.CURP;
 
                         usuario.Rol = new MLRol();
                         usuario.Rol.IdRol = resultQuery.IdRol.Value;
-                        usuario.Rol.Nombre = resultQuery.Nombre;
+                        usuario.Rol.Nombre = resultQuery.RolNombre;
 
                         result.Object = usuario; //Envio mi objeto a mi modelo Resultado
                         result.Correct = true;
@@ -638,7 +640,7 @@ namespace BL
                 {
                     var resultQuery = context.UsuarioAdd(usuario.UserName, usuario.Nombre, usuario.ApellidoPaterno, usuario.ApellidoMaterno,
                         usuario.Email, usuario.Passwrd, 
-                        usuario.Sexo, usuario.Telefono, usuario.Celular, 
+                        usuario.Sexo, usuario.Telefono, usuario.Celular,
                         usuario.FechaNacimiento, usuario.CURP, usuario.Rol.IdRol);
 
                     if (resultQuery > 0)
@@ -773,7 +775,7 @@ namespace BL
                             usuario.Sexo = usuarioBD.Sexo;
                             usuario.Telefono = usuarioBD.Telefono;
                             usuario.Celular = usuarioBD.Celular;
-                            usuario.FechaNacimiento = (DateTime)usuarioBD.FechaNacimiento;
+                            //usuario.FechaNacimiento = (DateTime)usuarioBD.FechaNacimiento;
                             usuario.CURP = usuarioBD.CURP;
 
                             usuario.Rol = new MLRol();
@@ -846,7 +848,7 @@ namespace BL
                         usuario.Sexo = resultQuery.Sexo;
                         usuario.Telefono = resultQuery.Telefono;
                         usuario.Celular = resultQuery.Celular;
-                        usuario.FechaNacimiento = (DateTime)resultQuery.FechaNacimiento;
+                        //usuario.FechaNacimiento = (DateTime)resultQuery.FechaNacimiento;
                         usuario.CURP = resultQuery.CURP;
 
                         usuario.Rol = new MLRol();
@@ -911,7 +913,7 @@ namespace BL
                     usuarioDB.Sexo = usuario.Sexo;
                     usuarioDB.Telefono = usuario.Telefono;
                     usuarioDB.Celular = usuario.Celular;
-                    usuarioDB.FechaNacimiento = usuario.FechaNacimiento;
+                    //usuarioDB.FechaNacimiento = usuario.FechaNacimiento;
                     usuarioDB.CURP = usuario.CURP;
                     usuarioDB.IdRol = usuario.Rol.IdRol; //Consola
 
@@ -961,7 +963,7 @@ namespace BL
                         resultQuery.Sexo = usuario.Sexo;
                         resultQuery.Telefono = usuario.Telefono;
                         resultQuery.Celular = usuario.Celular;
-                        resultQuery.FechaNacimiento = usuario.FechaNacimiento;
+                        //resultQuery.FechaNacimiento = usuario.FechaNacimiento;
                         resultQuery.CURP = usuario.CURP;
                         resultQuery.IdRol = usuario.Rol.IdRol;
                     }

@@ -139,6 +139,7 @@ namespace PL
 
         /************************ MÉTODOS DE STORED PROCEDURES ************************/
 
+        /*
         public static void GetAllSP()
         {
             ML.Resultado resultado = BL.BLUsuario.GetAllSP();
@@ -166,6 +167,10 @@ namespace PL
                 }
             }
         }
+
+        */
+
+        /*
         public static void GetUserByIdSP()
         {
             Console.WriteLine("\n STORED PROCEDURE UsuarioGetById");
@@ -192,6 +197,8 @@ namespace PL
                 Console.WriteLine("--------------------------");
             }
         }
+
+        */
         public static void AddUserSP()
         {
             Console.WriteLine("\n STORED PROCEDURE AddUserSP");
@@ -227,7 +234,7 @@ namespace PL
             usuario.Celular = Console.ReadLine();
 
             Console.Write("Ingresa la Fecha de Nacimiento (AAAA-MM-DD): ");
-            usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
+            //usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
 
             Console.Write("Ingresa el CURP: ");
             usuario.CURP = Console.ReadLine();
@@ -287,7 +294,7 @@ namespace PL
             usuario.Celular = Console.ReadLine();
 
             Console.Write("Ingresa la nueva Fecha de Nacimiento (AAAA-MM-DD): ");
-            usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
+            //usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
 
             Console.Write("Ingresa el nuevo CURP: ");
             usuario.CURP = Console.ReadLine();
@@ -331,7 +338,7 @@ namespace PL
         public static void GetAllSPEF()
         {
             //ML.Resultado resultado = BL.BLUsuario.GetAllSP();
-            ML.Resultado resultado = BL.BLUsuario.GetAllSPEF();
+            /*ML.Resultado resultado = BL.BLUsuario.GetAllSPEF();
 
             Console.WriteLine("\n STORED PROCEDURE UsuarioGetAll y EF");
 
@@ -354,7 +361,7 @@ namespace PL
                     Console.WriteLine("\n IdRol: " + users.Rol.IdRol);
                     Console.WriteLine("--------------------------");
                 }
-            }
+            }*/
         }
         public static void GetUserByIdSPEF()
         {
@@ -417,7 +424,7 @@ namespace PL
             usuario.Celular = Console.ReadLine();
 
             Console.Write("Ingresa la Fecha de Nacimiento (AAAA-MM-DD): ");
-            usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
+            //usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
 
             Console.Write("Ingresa el CURP: ");
             usuario.CURP = Console.ReadLine();
@@ -476,7 +483,7 @@ namespace PL
             usuario.Celular = Console.ReadLine();
 
             Console.Write("Ingresa la nueva Fecha de Nacimiento (AAAA-MM-DD): ");
-            usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
+            //usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
 
             Console.Write("Ingresa el nuevo CURP: ");
             usuario.CURP = Console.ReadLine();
@@ -611,7 +618,7 @@ namespace PL
             usuario.Celular = Console.ReadLine();
 
             Console.Write("Ingresa la Fecha de Nacimiento (AAAA-MM-DD): ");
-            usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
+            //usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
 
             Console.Write("Ingresa el CURP: ");
             usuario.CURP = Console.ReadLine();
@@ -670,7 +677,7 @@ namespace PL
             usuario.Celular = Console.ReadLine();
 
             Console.Write("Ingresa la nueva Fecha de Nacimiento (AAAA-MM-DD): ");
-            usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
+            //usuario.FechaNacimiento = Convert.ToDateTime(Console.ReadLine());
 
             Console.Write("Ingresa el nuevo CURP: ");
             usuario.CURP = Console.ReadLine();

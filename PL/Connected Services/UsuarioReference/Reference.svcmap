@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="2383ba3e-85b5-467b-86a7-a56216e9b685" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:52730/Usuarioo.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Usuarioo.wsdl" MetadataType="Wsdl" ID="b2d6e385-7b2e-4a31-9727-948294c91cf9" SourceId="1" SourceUrl="http://localhost:52730/Usuarioo.svc?wsdl" />
+    <MetadataFile FileName="Usuarioo.xsd" MetadataType="Schema" ID="62863fbd-f2b8-40b2-888d-5c2b295ce63c" SourceId="1" SourceUrl="http://localhost:52730/Usuarioo.svc?xsd=xsd0" />
+    <MetadataFile FileName="Usuarioo1.xsd" MetadataType="Schema" ID="8bfc5283-5bc3-431e-8d52-77025327b74e" SourceId="1" SourceUrl="http://localhost:52730/Usuarioo.svc?xsd=xsd3" />
+    <MetadataFile FileName="Usuarioo2.xsd" MetadataType="Schema" ID="be97eedb-0be7-4e63-9c07-130b63ea5e19" SourceId="1" SourceUrl="http://localhost:52730/Usuarioo.svc?xsd=xsd5" />
+    <MetadataFile FileName="Usuarioo.disco" MetadataType="Disco" ID="5bedac45-f1f6-48fb-968c-c73a3686fcc2" SourceId="1" SourceUrl="http://localhost:52730/Usuarioo.svc?disco" />
+    <MetadataFile FileName="Usuarioo3.xsd" MetadataType="Schema" ID="bf1ad87b-f703-494b-9af4-42c806dcb2e4" SourceId="1" SourceUrl="http://localhost:52730/Usuarioo.svc?xsd=xsd4" />
+    <MetadataFile FileName="Usuarioo4.xsd" MetadataType="Schema" ID="f7bd98a8-35d2-45fa-9b0c-bfb39a4174bb" SourceId="1" SourceUrl="http://localhost:52730/Usuarioo.svc?xsd=xsd2" />
+    <MetadataFile FileName="Usuarioo5.xsd" MetadataType="Schema" ID="31f8fa81-03c0-446c-831f-8d0cbc2480f6" SourceId="1" SourceUrl="http://localhost:52730/Usuarioo.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

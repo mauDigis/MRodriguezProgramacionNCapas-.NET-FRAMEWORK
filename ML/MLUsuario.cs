@@ -33,7 +33,7 @@ namespace ML
         public string[] Sexos = new[] { "M", "F" };
         public string Telefono { get; set; }
         public string Celular { get; set; }
-        public DateTime FechaNacimiento { get; set; }
+        public string FechaNacimiento { get; set; }
         public string CURP { get; set; }
         public int NumeroTarjeta { get; set; }
         public MLRol Rol { get; set; } //Defino mi propiedad de mi modelo MLRol para acceder a las propiedades de navegación.

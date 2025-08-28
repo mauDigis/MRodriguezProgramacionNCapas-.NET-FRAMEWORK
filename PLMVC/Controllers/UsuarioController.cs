@@ -25,7 +25,7 @@ namespace PLMVC.Controllers
             ML.MLUsuario usuario = new ML.MLUsuario(); //Instancia de mi modelo Usuario
 
             //ML.Resultado resultado = BL.BLUsuario.GetAllLINQ();
-            ML.Resultado resultado = BL.BLUsuario.GetAllSPEF();
+            /*ML.Resultado resultado = BL.BLUsuario.GetAllSPEF();
 
             if (resultado.Correct)
             {
@@ -35,7 +35,7 @@ namespace PLMVC.Controllers
             {
                 ViewBag.Error = resultado.ErrorMessage;
                 //ViewBag 
-            }
+            }*/
 
             return View(usuario); //Action Result -> Es el resultado que quiero retornar. (View, RedirectToAction, JsonResult)
         }

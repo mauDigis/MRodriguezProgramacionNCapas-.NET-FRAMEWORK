@@ -66,10 +66,10 @@ namespace PL
                             Console.WriteLine("\nHas salido del programa. ¡Hasta luego!");
                             break;
                         case 6:
-                            PL.Usuario.GetAllSP();
+                            //PL.Usuario.GetAllSP();
                             break;
                         case 7:
-                            PL.Usuario.GetUserByIdSP();
+                            //PL.Usuario.GetUserByIdSP();
                             break;
                         case 8:
                             PL.Usuario.AddUserSP();
@@ -127,6 +127,62 @@ namespace PL
                 }
 
             } while (opcion != 5); // 4. El bucle continúa mientras la opción NO sea 5
+        }
+
+        public static void OpcionesMenuService()
+        {
+            int opcion = 0; // Inicializamos la variable
+
+            do
+            {
+                // 1. El menú se imprime en CADA iteración del bucle
+                Console.WriteLine("\n------ MENÚ DE USUARIO SERVICE ------");
+                Console.WriteLine("1.- Insertar Usuario (Add)");
+                Console.WriteLine("2.- Ver un Usuario (GetById)");
+                Console.WriteLine("3.- Actualizar Usuario (Update)");
+                Console.WriteLine("4.- Eliminar Usuario (Delete)");
+                Console.WriteLine("5.- Ver todos los Usuarios (GetAll)");
+                Console.WriteLine("0.- Salir");
+
+                try
+                {
+                    opcion = Convert.ToInt32(Console.ReadLine());
+
+                    switch (opcion)
+                    {
+                        case 1:
+                            PL.UsuarioService.AddWithService();
+                            break;
+                        case 2:
+                            PL.UsuarioService.GetByIdWithService();
+                            break;
+                        case 3:
+                            PL.UsuarioService.UpdateWithService();
+                            break;
+                        case 4:
+                            PL.UsuarioService.DeleteWithService();
+                            break;
+                        case 5:
+                            PL.UsuarioService.GetAllWithService();
+                            break;
+                        case 0:
+                            // 0. Esta opción nos sacará del bucle
+                            Console.WriteLine("\nHas salido del programa. ¡Hasta luego!");
+                            break;
+                    }
+                }
+                catch (FormatException)
+                {
+                    Console.WriteLine("\nError: Debes ingresar un número válido.");
+                }
+
+                if (opcion != 0)
+                {
+                    Console.WriteLine("\nPresiona Enter para continuar...");
+                    Console.ReadLine(); // Pausa para que el usuario pueda ver el resultado
+                }
+
+            } while (opcion != 0);
         }
     }//class
 }//namespace
