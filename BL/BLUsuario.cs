@@ -555,6 +555,7 @@ namespace BL
                             usuario.CURP = usuarioBD.CURP;
 
                             usuario.Rol = new MLRol();
+                            usuario.Rol.IdRol = usuarioBD.IdRol.Value;
                             usuario.Rol.Nombre = usuarioBD.RolNombre;
 
                             result.Objects.Add(usuario);
@@ -633,7 +634,7 @@ namespace BL
         public static ML.Resultado AddSPEF(ML.MLUsuario usuario)
         {
             ML.Resultado result = new ML.Resultado();
-
+          
             try
             {
                 using (DLEF.MRodriguezProgramacionNCapasEntities context = new DLEF.MRodriguezProgramacionNCapasEntities())
