@@ -18,7 +18,7 @@ namespace SL_WebAPI.Controllers
 
             if (resultGetAllAPI.Correct)
             {
-                return Content(HttpStatusCode.OK, resultGetAllAPI.Objects);
+                return Content(HttpStatusCode.OK, resultGetAllAPI);
             }
             else
             {
@@ -34,7 +34,7 @@ namespace SL_WebAPI.Controllers
 
             if (resultGetByIdAPI.Correct)
             {
-                return Content(HttpStatusCode.OK, resultGetByIdAPI.Object);
+                return Content(HttpStatusCode.OK, resultGetByIdAPI);
             }
             else
             {
@@ -51,7 +51,7 @@ namespace SL_WebAPI.Controllers
 
             if (resultAddAPI.Correct) 
             {
-                return Content(HttpStatusCode.OK, "Se agrego al Usuario Correctamente");
+                return Content(HttpStatusCode.OK, resultAddAPI);
             }
             else
             {
@@ -64,11 +64,11 @@ namespace SL_WebAPI.Controllers
         [Route("Update")]
         public IHttpActionResult Update([FromBody] ML.MLUsuario usuario)
         {
-            ML.Resultado resultAddAPI = BL.BLUsuario.UpdateSPEF(usuario);
+            ML.Resultado resultUpdateAPI = BL.BLUsuario.UpdateSPEF(usuario);
 
-            if (resultAddAPI.Correct)
+            if (resultUpdateAPI.Correct)
             {
-                return Content(HttpStatusCode.OK, "Se actualizo al Usuario Correctamente");
+                return Content(HttpStatusCode.OK, resultUpdateAPI);
             }
             else
             {
@@ -79,13 +79,13 @@ namespace SL_WebAPI.Controllers
 
         [HttpDelete]
         [Route("Delete")]
-        public IHttpActionResult Delete([FromBody] ML.MLUsuario usuario)
+        public IHttpActionResult Delete(int IdUsuario)
         {
-            ML.Resultado resultDeleteAPI = BL.BLUsuario.DeleteSPEF(usuario.IdUsuario);
+            ML.Resultado resultDeleteAPI = BL.BLUsuario.DeleteSPEF(IdUsuario);
 
             if (resultDeleteAPI.Correct)
             {
-                return Content(HttpStatusCode.OK, "Se elimino al Usuario Correctamente");
+                return Content(HttpStatusCode.OK, resultDeleteAPI);
             }
             else
             {

@@ -25,7 +25,8 @@ namespace PLMVC.Controllers
             ML.MLUsuario usuario = new ML.MLUsuario(); //Instancia de mi modelo Usuario
 
             //ML.Resultado resultado = BL.BLUsuario.GetAllLINQ();
-            /*ML.Resultado resultado = BL.BLUsuario.GetAllSPEF();
+            //ML.Resultado resultado = BL.BLUsuario.GetAllSPEF();
+            ML.Resultado resultado = BL.BLUsuario.GetAllAPI();
 
             if (resultado.Correct)
             {
@@ -34,8 +35,7 @@ namespace PLMVC.Controllers
             else
             {
                 ViewBag.Error = resultado.ErrorMessage;
-                //ViewBag 
-            }*/
+            }
 
             return View(usuario); //Action Result -> Es el resultado que quiero retornar. (View, RedirectToAction, JsonResult)
         }
@@ -46,7 +46,7 @@ namespace PLMVC.Controllers
 
         /** FORMULARIO USUARIO **/
 
-        [HttpGet] // GET -> muestra.
+            [HttpGet] // GET -> muestra.
         public ActionResult Form(int? IdUsuario, bool? BorrarSesion)  //Este método verifica el IdUsuario, si existe lo consulta.
         {
             ML.MLUsuario usuario = new MLUsuario();
@@ -110,7 +110,9 @@ namespace PLMVC.Controllers
                 if (Session["ModelUsuario"] == null)
                 {
                     //Get by id
-                    ML.Resultado resultConsultaUsuarios = BL.BLUsuario.GetByIdLINQ(IdUsuario.Value);
+                    //ML.Resultado resultConsultaUsuarios = BL.BLUsuario.GetByIdLINQ(IdUsuario.Value);
+
+                    ML.Resultado resultConsultaUsuarios = BL.BLUsuario.GetByIdWebAPI(IdUsuario.Value);
 
                     if (resultConsultaUsuarios.Correct)
                     {
@@ -120,6 +122,10 @@ namespace PLMVC.Controllers
                         ML.MLUsuario usuarioImagenesResult = AddImagen(IdUsuario.Value);
                         usuario.ImagenUsuario = usuarioImagenesResult.ImagenUsuario;
 
+                        usuario.Direccion = new MLDireccion();
+                        usuario.Direccion.Colonia = new MLColonia();
+                        usuario.Direccion.Colonia.Municipio = new MLMunicipio();
+                        usuario.Direccion.Colonia.Municipio.Estado = new MLEstado();
                         usuario.Direccion.Colonia.Municipio.Estado.Estados = resultEstados.Objects; //Asigno mis estados unboxing
 
                         if (usuario.Direccion != null)
@@ -175,7 +181,6 @@ namespace PLMVC.Controllers
             }
 
 
-
             return View(usuario);
         }
         #endregion
@@ -189,41 +194,45 @@ namespace PLMVC.Controllers
             {
                 if (usuario.IdUsuario == 0) //Si IdUsuario es 0, agrega
                 {
-                    ML.Resultado resultAddUser = BL.BLUsuario.AddUserEFLINQ(usuario);
+                    //ML.Resultado resultAddUser = BL.BLUsuario.AddUserEFLINQ(usuario);
 
-                    int IdUsuario = (int)resultAddUser.Object;  //Recupera de mi objeto el IdUsuario unboxing
+                    ML.Resultado resultAddUser = BL.BLUsuario.AddAPI(usuario);
 
-                    if (IdUsuario > 0)
-                    {
-                        //Recuperar mi sesion
-                        usuario.ImagenUsuario = new ML.ImagenUsuario(); //Instancia de mi modelo ImagenUsuario para acceder a su propiedad de navegacion
-                        usuario.ImagenUsuario.ImagenesUsuarios = (Session["ListaImagenes"] as List<object>); //Unboxing
+                    //int IdUsuario = (int)resultAddUser.Object;  //Recupera de mi objeto el IdUsuario unboxing
 
-                        if (usuario.ImagenUsuario.ImagenesUsuarios != null)
-                        {
-                            foreach (ML.ImagenUsuario imagenUsuarioObj in usuario.ImagenUsuario.ImagenesUsuarios)
-                            {
+                    //if (IdUsuario > 0)
+                    //{
+                    //    //Recuperar mi sesion
+                    //    usuario.ImagenUsuario = new ML.ImagenUsuario(); //Instancia de mi modelo ImagenUsuario para acceder a su propiedad de navegacion
+                    //    usuario.ImagenUsuario.ImagenesUsuarios = (Session["ListaImagenes"] as List<object>); //Unboxing
 
-                                usuario.ImagenUsuario = imagenUsuarioObj;
-                                usuario.IdUsuario = IdUsuario;
+                    //    if (usuario.ImagenUsuario.ImagenesUsuarios != null)
+                    //    {
+                    //        foreach (ML.ImagenUsuario imagenUsuarioObj in usuario.ImagenUsuario.ImagenesUsuarios)
+                    //        {
 
-                                ML.Resultado resultInsertImagenUsuario = BL.BLImagenUsuario.AddEFLINQ(usuario);
+                    //            usuario.ImagenUsuario = imagenUsuarioObj;
+                    //            usuario.IdUsuario = IdUsuario;
 
-                            }
-                        }
+                    //            ML.Resultado resultInsertImagenUsuario = BL.BLImagenUsuario.AddEFLINQ(usuario);
 
-                        usuario.IdUsuario = IdUsuario;
+                    //        }
+                    //    }
 
-                        if (usuario.Direccion.Calle != null && usuario.Direccion.Colonia.IdColonia > 0)
-                        {
-                            ML.Resultado resultAddDirection = BL.BLDireccion.AddDireccionLINQ(usuario);
-                        }
-                    }
+                    //    usuario.IdUsuario = IdUsuario;
+
+                    //    if (usuario.Direccion.Calle != null && usuario.Direccion.Colonia.IdColonia > 0)
+                    //    {
+                    //        ML.Resultado resultAddDirection = BL.BLDireccion.AddDireccionLINQ(usuario);
+                    //    }
+                    //}
 
                 } //if usuario == 0
                 else //Si IdUsuario es > 0, actualiza
                 {
-                    ML.Resultado resultadoUpdateUser = BL.BLUsuario.UpdateUserEFLINQ(usuario);
+                    //ML.Resultado resultadoUpdateUser = BL.BLUsuario.UpdateUserEFLINQ(usuario);
+
+                    ML.Resultado resultadoUpdateUser = BL.BLUsuario.UpdateAPI(usuario);
 
                     if (resultadoUpdateUser.Correct)
                     {
@@ -335,7 +344,9 @@ namespace PLMVC.Controllers
             if (resultDeleteImages.Correct && resultDeleteDirreccion.Correct)
             {
                 #region Eliminar Usuario
-                ML.Resultado resultDeleteUserAndImage = BL.BLUsuario.DeleteUserEFLINQ(IdUsuario);
+                //ML.Resultado resultDeleteUserAndImage = BL.BLUsuario.DeleteUserEFLINQ(IdUsuario);
+
+                ML.Resultado resultDeleteUserAndImage = BL.BLUsuario.DeleteAPI(IdUsuario);
                 #endregion
             }
             else

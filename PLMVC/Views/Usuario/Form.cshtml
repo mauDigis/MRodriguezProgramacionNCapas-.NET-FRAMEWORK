@@ -47,7 +47,8 @@
                     <div class="row mt-2">
                         <div class="col-md-6">
                             @Html.LabelFor(model => model.FechaNacimiento, new { @class = "form-label  fw-bold", @id = "lblFechaNacimiento" })
-                            @Html.TextBoxFor(model => model.FechaNacimiento, new { @class = "form-control", type = "date", @id = "txtFechaNacimiento", max = DateTime.Now.ToString("yyyy-MM-dd") })
+                            @*@Html.TextBoxFor(model => model.FechaNacimiento, new { @class = "form-control", type = "date", @id = "txtFechaNacimiento", max = DateTime.Now.ToString("dd-MM-yyyy") })*@
+                            @Html.TextBoxFor(model => model.FechaNacimiento, new { @class = "form-control", @id = "txtFechaNacimiento"})
 
                         </div>
                         <div class="col-md-6">

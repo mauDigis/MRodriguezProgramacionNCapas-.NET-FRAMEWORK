@@ -7,6 +7,7 @@ using System.Data;
 using System.Data.SqlClient;
 using System.Diagnostics.Eventing.Reader;
 using System.Linq;
+using System.Net.Http;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -634,13 +635,13 @@ namespace BL
         public static ML.Resultado AddSPEF(ML.MLUsuario usuario)
         {
             ML.Resultado result = new ML.Resultado();
-          
+
             try
             {
                 using (DLEF.MRodriguezProgramacionNCapasEntities context = new DLEF.MRodriguezProgramacionNCapasEntities())
                 {
                     var resultQuery = context.UsuarioAdd(usuario.UserName, usuario.Nombre, usuario.ApellidoPaterno, usuario.ApellidoMaterno,
-                        usuario.Email, usuario.Passwrd, 
+                        usuario.Email, usuario.Passwrd,
                         usuario.Sexo, usuario.Telefono, usuario.Celular,
                         usuario.FechaNacimiento, usuario.CURP, usuario.Rol.IdRol);
 
@@ -820,7 +821,7 @@ namespace BL
                                        {
                                            usuarioBD.IdUsuario,
                                            usuarioBD.UserName,
-                           NombreUsuario = usuarioBD.Nombre,
+                                           NombreUsuario = usuarioBD.Nombre,
                                            usuarioBD.ApellidoPaterno,
                                            usuarioBD.ApellidoMaterno,
                                            usuarioBD.Email,
@@ -849,7 +850,7 @@ namespace BL
                         usuario.Sexo = resultQuery.Sexo;
                         usuario.Telefono = resultQuery.Telefono;
                         usuario.Celular = resultQuery.Celular;
-                        //usuario.FechaNacimiento = (DateTime)resultQuery.FechaNacimiento;
+                        usuario.FechaNacimiento = resultQuery.FechaNacimiento.ToString();
                         usuario.CURP = resultQuery.CURP;
 
                         usuario.Rol = new MLRol();
@@ -867,7 +868,7 @@ namespace BL
                         else
                         {
                             ////Estados
-                          
+
                             usuario.Direccion = new ML.MLDireccion();
                             usuario.Direccion.Colonia = new ML.MLColonia();
                             usuario.Direccion.Colonia.Municipio = new MLMunicipio();
@@ -1032,5 +1033,203 @@ namespace BL
 
         #endregion
 
+        #region MÉTODOS DE MIS APIS
+
+        public static ML.Resultado GetAllAPI()
+        {
+            ML.Resultado resultUsuario = new ML.Resultado();
+
+            resultUsuario.Objects = new List<Object>();
+
+            using (var client = new HttpClient())
+            {
+                client.BaseAddress = new Uri("http://localhost:64734/api/Usuario/");
+
+                var responseTask = client.GetAsync("GetAll");
+
+                responseTask.Wait();
+
+                var result = responseTask.Result;
+
+                if (result.IsSuccessStatusCode)
+                {
+                    var readTask = result.Content.ReadAsAsync<ML.Resultado>();
+
+                    //ML.Resultado Correct, Object,Objects => JSON, ErrorMessage, Exepcion
+
+                    readTask.Wait();
+
+                    foreach (var resultItem in readTask.Result.Objects)
+                    {
+                        ML.MLUsuario resultItemList = Newtonsoft.Json.JsonConvert.DeserializeObject<ML.MLUsuario>(resultItem.ToString());
+
+                        resultUsuario.Objects.Add(resultItemList);
+
+                    }
+
+                    resultUsuario.Correct = true;
+
+                }
+
+            }
+
+            return resultUsuario;
+
+        }
+        public static ML.Resultado GetByIdWebAPI(int IdUsuario)
+        {
+            ML.Resultado resultGetByIDWeb = new ML.Resultado();
+
+            try
+            {
+                string urlAPI = System.Configuration.ConfigurationManager.AppSettings["URLapi"];
+
+                using (var client = new HttpClient())
+                {
+                    //client.BaseAddress = new Uri(urlAPI);
+
+                    client.BaseAddress = new Uri("http://localhost:64734/api/Usuario/");
+                    var responseTask = client.GetAsync("GetById?IdUsuario=" + IdUsuario);
+
+                    responseTask.Wait();
+
+                    var resultAPI = responseTask.Result;
+
+                    if (resultAPI.IsSuccessStatusCode)
+                    {
+
+                        var readTask = resultAPI.Content.ReadAsAsync<ML.Resultado>();
+
+                        readTask.Wait();
+
+                        ML.MLUsuario resultItemList = new ML.MLUsuario();
+
+                        resultItemList = Newtonsoft.Json.JsonConvert.DeserializeObject<ML.MLUsuario>(readTask.Result.Object.ToString());
+
+                        resultGetByIDWeb.Object = resultItemList;
+
+                        resultGetByIDWeb.Correct = true;
+
+                    }
+                    else
+                    {
+
+                        resultGetByIDWeb.Correct = false;
+
+                        resultGetByIDWeb.ErrorMessage = "No existen registros en la tabla Departamento";
+
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                resultGetByIDWeb.Correct = false;
+
+                resultGetByIDWeb.ErrorMessage = ex.Message;
+
+            }
+
+            return resultGetByIDWeb;
+        }
+
+        public static ML.Resultado AddAPI(ML.MLUsuario usuario)
+        {
+            ML.Resultado resultAddAPI = new ML.Resultado();
+
+            using (var client = new HttpClient())
+            {
+                client.BaseAddress = new Uri("http://localhost:64734/api/Usuario/");
+
+                //HTTP POST
+                var postTask = client.PostAsJsonAsync<ML.MLUsuario>("Add", usuario); //Serializar
+                postTask.Wait();
+                var resultPeticionPost = postTask.Result;
+
+                if (resultPeticionPost.IsSuccessStatusCode)
+                {
+                    var readTask = resultPeticionPost.Content.ReadAsAsync<ML.Resultado>();
+                    readTask.Wait();
+
+                    resultAddAPI.Object = readTask.Result;
+                    resultAddAPI.Correct = true;
+
+                }
+                else
+                {
+                    resultAddAPI.Correct = false;
+                    resultAddAPI.ErrorMessage = "No existen registros en la tabla Departamento";
+                }
+
+            }//using
+
+            return resultAddAPI;
+        }
+
+        public static ML.Resultado UpdateAPI(ML.MLUsuario usuario)
+        {
+            ML.Resultado resultUpdateAPI = new ML.Resultado();
+
+            using (var client = new HttpClient())
+            {
+                client.BaseAddress = new Uri("http://localhost:64734/api/Usuario/");
+
+                //HTTP POST
+                var postTask = client.PutAsJsonAsync<ML.MLUsuario>("Update", usuario); //Serializar
+                postTask.Wait();
+                var resultPeticionPost = postTask.Result;
+
+                if (resultPeticionPost.IsSuccessStatusCode)
+                {
+                    var readTask = resultPeticionPost.Content.ReadAsAsync<ML.Resultado>();
+                    readTask.Wait();
+
+                    resultUpdateAPI.Object = readTask.Result;
+                    resultUpdateAPI.Correct = true;
+
+                }
+                else
+                {
+                    resultUpdateAPI.Correct = false;
+                    resultUpdateAPI.ErrorMessage = "No existen registros en la tabla Departamento";
+                }
+
+            }//using
+
+            return resultUpdateAPI;
+        }
+
+        public static ML.Resultado DeleteAPI(int IdUsuario)
+        {
+            ML.Resultado resultDeleteAPI = new ML.Resultado();
+
+            using (var client = new HttpClient())
+            {
+                client.BaseAddress = new Uri("http://localhost:64734/api/Usuario/");
+
+                //HTTP POST
+                var postTask = client.DeleteAsync("Delete?IdUsuario=" + IdUsuario);
+                postTask.Wait();
+                var resultPeticionPost = postTask.Result;
+
+                if (resultPeticionPost.IsSuccessStatusCode)
+                {
+                    var readTask = resultPeticionPost.Content.ReadAsAsync<ML.Resultado>();
+                    readTask.Wait();
+
+                    resultDeleteAPI.Object = readTask.Result;
+                    resultDeleteAPI.Correct = true;
+
+                }
+                else
+                {
+                    resultDeleteAPI.Correct = false;
+                    resultDeleteAPI.ErrorMessage = "";
+                }
+
+            }//using
+
+            return resultDeleteAPI;
+        }
+        #endregion
     }//class
 }//namespace
